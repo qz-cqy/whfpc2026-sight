@@ -9,6 +9,7 @@ const countElement = document.querySelector("#result-count");
 const emptyElement = document.querySelector("#no-results");
 const tableScroll = document.querySelector("#table-scroll");
 const medalOrder = { "金牌": 0, "银牌": 1, "铜牌": 2 };
+const groupLabels = { "OIer新生组": "OIer 新生组", "非OIer新生组": "非 OIer 新生组" };
 const collator = new Intl.Collator("zh-CN");
 let selectedGroup = "all";
 
@@ -127,7 +128,7 @@ function render() {
     const groupTag = document.createElement("span");
     groupTag.className = "group-tag";
     groupTag.dataset.group = player.group;
-    groupTag.textContent = player.group;
+    groupTag.textContent = groupLabels[player.group] ?? player.group;
     group.replaceChildren(groupTag);
     const schoolCell = cell(player.school, "学校", "school-cell");
     const nameCell = cell(player.name, "姓名", "name-cell");
