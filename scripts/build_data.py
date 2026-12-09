@@ -12,6 +12,7 @@ AWARDS = FORECAST / "匹配结果" / "简化版获奖匹配.csv"
 DETAILS = FORECAST / "匹配结果" / "匹配明细.csv"
 OUTPUT = SITE / "data" / "players.json"
 SCRIPT_OUTPUT = SITE / "data" / "players.js"
+STAR_SCHOOLS = {"新洲一中"}
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -36,7 +37,7 @@ def main() -> None:
             raise ValueError(f"Ambiguous roster identity: {key}")
         player = {
             "id": number,
-            "group": row["组别"],
+            "group": "打星组" if row["学校"] in STAR_SCHOOLS else row["组别"],
             "school": row["学校"],
             "name": row["姓名"].replace(".", "·"),
             "xcpc": [],
@@ -84,7 +85,7 @@ def main() -> None:
         player[category.lower()].append(award)
 
     if Counter(p["group"] for p in players) != {
-        "OIer新生组": 102, "非OIer新生组": 258, "老生组": 24, "打星组": 23,
+        "OIer新生组": 101, "非OIer新生组": 258, "老生组": 24, "打星组": 24,
     }:
         raise ValueError("Roster group counts differ from the reviewed version")
     OUTPUT.parent.mkdir(exist_ok=True)
