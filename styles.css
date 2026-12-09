@@ -28,6 +28,14 @@ h1 { margin: 0; color: #17242d; font-size: 36px; line-height: 1.25; font-weight:
 .group-button.is-active::after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: #284d63; }
 .group-button span { margin-left: 5px; font-size: 13px; color: #79868e; font-weight: 400; font-variant-numeric: tabular-nums; }
 .group-button.is-active span { color: #668294; }
+.group-button[data-group="OIer新生组"], .group-tag[data-group="OIer新生组"] { --group-ink: #184f80; --group-bg: #eaf3fd; --group-line: #a8c9e9; }
+.group-button[data-group="非OIer新生组"], .group-tag[data-group="非OIer新生组"] { --group-ink: #24613b; --group-bg: #eaf7ef; --group-line: #aed7bc; }
+.group-button[data-group="老生组"], .group-tag[data-group="老生组"] { --group-ink: #633b8d; --group-bg: #f4eefb; --group-line: #cdb9e5; }
+.group-button[data-group="打星组"], .group-tag[data-group="打星组"] { --group-ink: #713406; --group-bg: #fff0d8; --group-line: #e9b36a; }
+.group-button[data-group$="组"] { color: var(--group-ink); font-weight: 700; }
+.group-button[data-group$="组"]:hover { color: var(--group-ink); text-decoration: underline; text-underline-offset: 4px; }
+.group-button[data-group$="组"].is-active::after { background: var(--group-ink); }
+.group-button[data-group$="组"] span, .group-button[data-group$="组"].is-active span { color: var(--group-ink); }
 
 .filter-controls { display: flex; align-items: end; gap: 14px; padding: 20px 0 22px; }
 .field { display: flex; flex-direction: column; gap: 7px; width: 240px; }
@@ -51,10 +59,10 @@ h1 { margin: 0; color: #17242d; font-size: 36px; line-height: 1.25; font-weight:
 .players-table > tbody > tr { border-top: 1px solid #edf0f1; }
 .players-table > tbody > tr:hover { background: #fafbfb; }
 .players-table > tbody > tr > td { padding: 17px 16px; vertical-align: top; font-size: 16px; line-height: 1.55; }
-.group-tag { color: #566974; font-size: 14px; white-space: nowrap; }
-.group-star { color: #8c7665; }
+.group-tag { display: inline-block; padding: 2px 6px; border: 1px solid var(--group-line, #d5dee2); border-radius: 4px; background: var(--group-bg, #f1f4f5); color: var(--group-ink, #566974); font-size: 14px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
 .school-cell { color: #5c6a73; }
 .name-cell { color: #172933; font-weight: 700; font-size: 17px !important; white-space: nowrap; }
+.name-star { margin-left: 2px; font-size: 16px; }
 .no-awards { color: #c7cdd1; }
 
 .award-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }

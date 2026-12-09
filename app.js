@@ -125,11 +125,19 @@ function render() {
     const tr = document.createElement("tr");
     const group = cell(player.group, "组别", "group-cell");
     const groupTag = document.createElement("span");
-    groupTag.className = `group-tag ${player.group === "打星组" ? "group-star" : ""}`;
+    groupTag.className = "group-tag";
+    groupTag.dataset.group = player.group;
     groupTag.textContent = player.group;
     group.replaceChildren(groupTag);
     const schoolCell = cell(player.school, "学校", "school-cell");
     const nameCell = cell(player.name, "姓名", "name-cell");
+    if (player.group === "打星组") {
+      const star = document.createElement("span");
+      star.className = "name-star";
+      star.textContent = "⭐";
+      star.setAttribute("aria-label", "打星");
+      nameCell.append(" ", star);
+    }
     tr.append(group, schoolCell, nameCell, awardCell(player.xcpc, "XCPC"), awardCell(player.noi, "NOI"));
     fragment.append(tr);
   }
