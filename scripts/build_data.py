@@ -12,8 +12,6 @@ AWARDS = FORECAST / "匹配结果" / "简化版获奖匹配.csv"
 DETAILS = FORECAST / "匹配结果" / "匹配明细.csv"
 OUTPUT = SITE / "data" / "players.json"
 SCRIPT_OUTPUT = SITE / "data" / "players.js"
-STAR_SCHOOLS = {"新洲一中"}
-NOI_RANKED = FORECAST / "获奖信息" / "OI" / "NOI" / "awards_ranked.csv"
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -25,9 +23,9 @@ def main() -> None:
     roster = read_csv(ROSTER)
     awards = read_csv(AWARDS)
     details = read_csv(DETAILS)
-    if len(roster) != 407:
+    if len(roster) != 408:
         raise ValueError(f"Unexpected roster size: {len(roster)}")
-    if len(awards) != 55 or len(details) != len(awards):
+    if len(awards) != 56 or len(details) != len(awards):
         raise ValueError(f"Unexpected award count: simple={len(awards)}, details={len(details)}")
 
     players = []
@@ -38,7 +36,7 @@ def main() -> None:
             raise ValueError(f"Ambiguous roster identity: {key}")
         player = {
             "id": number,
-            "group": "打星组" if row["学校"] in STAR_SCHOOLS else row["组别"],
+            "group": row["组别"],
             "school": row["学校"],
             "name": row["姓名"].replace(".", "·"),
             "xcpc": [],
@@ -85,42 +83,15 @@ def main() -> None:
             award["school"] = detail["获奖时学校"]
         player[category.lower()].append(award)
 
-    # Manually confirmed participant absent from the original roster.
-    key = ("武汉大学", "林浩")
-    if key in by_identity:
-        raise ValueError(f"Additional participant already exists in roster: {key}")
-    noi_rows = [
-        row for row in read_csv(NOI_RANKED)
-        if row["year"] == "2023" and row["name"] == "林浩"
-        and row["school"] == "海南省文昌中学"
-    ]
-    if len(noi_rows) != 1 or noi_rows[0]["medal"] != "bronze" or not noi_rows[0]["rank"].isdigit():
-        raise ValueError("Expected one ranked NOI 2023 bronze record for 林浩 at 海南省文昌中学")
-    source = noi_rows[0]
-    players.append({
-        "id": len(players) + 1,
-        "group": "老生组",
-        "school": key[0],
-        "name": key[1],
-        "xcpc": [],
-        "noi": [{
-            "name": "NOI 2023",
-            "year": int(source["year"]),
-            "medal": "铜牌",
-            "rank": int(source["rank"]),
-            "school": source["school"],
-        }],
-    })
-
     if Counter(p["group"] for p in players) != {
-        "OIer新生组": 101, "非OIer新生组": 258, "老生组": 25, "打星组": 24,
+        "OIer新生组": 91, "非OIer新生组": 267, "老生组": 26, "打星组": 24,
     }:
         raise ValueError("Roster group counts differ from the reviewed version")
     OUTPUT.parent.mkdir(exist_ok=True)
     payload = json.dumps(players, ensure_ascii=False, separators=(",", ":"))
     OUTPUT.write_text(payload + "\n", encoding="utf-8")
     SCRIPT_OUTPUT.write_text("window.WHFPC_PLAYERS = " + payload + ";\n", encoding="utf-8")
-    print(f"Wrote {len(players)} players and {len(awards) + 1} awards to data/")
+    print(f"Wrote {len(players)} players and {len(awards)} awards to data/")
 
 
 if __name__ == "__main__":
