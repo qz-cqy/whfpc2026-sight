@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="WHFPC 2026 选手与获奖记录">
+    <title>选手前瞻 · WHFPC 2026</title>
+    <link rel="icon" type="image/png" href="./assets/logo.png">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./data/players.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="site-header">
+        <img class="site-logo" src="./assets/logo.png" alt="WHFPC logo" width="45" height="45">
+        <div class="site-title">
+          <div class="site-brand">WHFPC <span>2026</span></div>
+          <h1>选手前瞻</h1>
+        </div>
+      </header>
+
+      <main>
+        <section class="filters" aria-label="筛选条件">
+          <div id="group-filters" class="group-filters" role="group" aria-label="选手集合">
+            <button class="group-button is-active" type="button" data-group="all" aria-pressed="true">所有选手 <span>407</span></button>
+            <button class="group-button" type="button" data-group="official" aria-pressed="false">正式选手 <span>384</span></button>
+            <button class="group-button" type="button" data-group="OIer新生组" aria-pressed="false">OIer 新生组 <span>102</span></button>
+            <button class="group-button" type="button" data-group="非OIer新生组" aria-pressed="false">非 OIer 新生组 <span>258</span></button>
+            <button class="group-button" type="button" data-group="老生组" aria-pressed="false">老生组 <span>24</span></button>
+            <button class="group-button" type="button" data-group="打星组" aria-pressed="false">打星组 <span>23</span></button>
+          </div>
+          <div class="filter-controls">
+            <label class="field" for="school-filter">
+              <span>学校</span>
+              <select id="school-filter"><option value="">全部学校</option></select>
+            </label>
+            <label class="field" for="name-filter">
+              <span>姓名</span>
+              <input id="name-filter" type="search" placeholder="搜索姓名" autocomplete="off">
+            </label>
+            <button id="reset-filters" class="reset-button" type="button">重置</button>
+          </div>
+        </section>
+
+        <section class="results" aria-label="选手与获奖记录">
+          <div class="results-bar"><strong id="result-count" aria-live="polite">—</strong> 位选手</div>
+          <div id="table-scroll" class="table-scroll">
+            <table class="players-table">
+              <thead>
+                <tr><th scope="col">组别</th><th scope="col">学校</th><th scope="col">姓名</th><th scope="col">XCPC 获奖记录</th><th scope="col">NOI 获奖记录</th></tr>
+              </thead>
+              <tbody id="player-rows"><tr><td colspan="5" class="loading-state">正在读取选手数据…</td></tr></tbody>
+            </table>
+          </div>
+          <div id="no-results" class="empty-state" hidden>暂无符合条件的选手</div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
