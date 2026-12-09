@@ -8,7 +8,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 button, input, select { font: inherit; }
-button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #455f75; outline-offset: 2px; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid #455f75; outline-offset: 2px; }
 .site-shell { max-width: 1760px; margin: 0 auto; padding: 0 32px 64px; }
 
 .site-header { display: flex; align-items: center; gap: 20px; padding: 43px 0 34px; border-bottom: 1px solid #e5e8eb; }
@@ -17,6 +17,8 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 .site-brand { color: #68747e; font-size: 36px; line-height: 1.25; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
 .site-brand span { color: #a3abb1; margin-left: 4px; }
 h1 { margin: 0; color: #17242d; font-size: 36px; line-height: 1.25; font-weight: 700; letter-spacing: -.035em; }
+.repo-link { flex: none; margin-left: auto; padding: 4px 0; color: #61717b; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.repo-link:hover { color: #203d50; text-decoration: underline; text-underline-offset: 4px; }
 
 .filters { padding-top: 20px; }
 .group-filters { display: flex; flex-wrap: wrap; gap: 6px 25px; border-bottom: 1px solid #e5e8eb; }
@@ -111,9 +113,10 @@ h1 { margin: 0; color: #17242d; font-size: 36px; line-height: 1.25; font-weight:
 }
 
 @media (max-width: 560px) {
-  .site-header { align-items: flex-start; }
+  .site-header { align-items: flex-start; flex-wrap: wrap; }
   .site-title { display: block; }
   .site-brand { margin-bottom: 10px; }
+  .repo-link { align-self: center; }
   .filter-controls { gap: 10px; }
   .field { flex-basis: 100%; }
   .reset-button { padding-left: 0; }
