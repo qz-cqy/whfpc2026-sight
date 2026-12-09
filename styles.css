@@ -49,19 +49,19 @@ h1 { margin: 0; color: #17242d; font-size: 36px; line-height: 1.25; font-weight:
 .results-bar { display: flex; align-items: baseline; gap: 4px; padding: 15px 0 14px; border-top: 1px solid #e5e8eb; color: #66757e; font-size: 14px; }
 .results-bar strong { color: #253c4a; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .table-scroll { overflow-x: auto; border: 1px solid #e5e8eb; border-radius: 5px; }
-.players-table { width: 100%; min-width: 1200px; border-collapse: collapse; table-layout: fixed; }
+.players-table { width: 100%; min-width: 1280px; border-collapse: collapse; table-layout: fixed; }
 .players-table > thead { background: #f5f7f8; }
 .players-table > thead th { padding: 14px 16px; text-align: left; color: #536570; font-size: 15px; font-weight: 600; }
 .players-table > thead th:nth-child(1) { width: 140px; }
 .players-table > thead th:nth-child(2) { width: 200px; }
-.players-table > thead th:nth-child(3) { width: 120px; }
-.players-table > thead th:nth-child(4), .players-table > thead th:nth-child(5) { width: calc((100% - 460px) / 2); }
+.players-table > thead th:nth-child(3) { width: 180px; }
+.players-table > thead th:nth-child(4), .players-table > thead th:nth-child(5) { width: calc((100% - 520px) / 2); }
 .players-table > tbody > tr { border-top: 1px solid #edf0f1; }
 .players-table > tbody > tr:hover { background: #fafbfb; }
 .players-table > tbody > tr > td { padding: 17px 16px; vertical-align: top; font-size: 16px; line-height: 1.55; }
 .group-tag { display: inline-block; padding: 2px 6px; border: 1px solid var(--group-line, #d5dee2); border-radius: 4px; background: var(--group-bg, #f1f4f5); color: var(--group-ink, #566974); font-size: 14px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
 .school-cell { color: #5c6a73; }
-.name-cell { color: #172933; font-weight: 700; font-size: 17px !important; white-space: nowrap; }
+.name-cell { color: #172933; font-weight: 700; font-size: 17px !important; overflow-wrap: anywhere; }
 .name-star { margin-left: 2px; font-size: 16px; }
 .no-awards { color: #c7cdd1; }
 

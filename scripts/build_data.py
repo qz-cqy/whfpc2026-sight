@@ -38,7 +38,7 @@ def main() -> None:
             "id": number,
             "group": row["组别"],
             "school": row["学校"],
-            "name": row["姓名"],
+            "name": row["姓名"].replace(".", "·"),
             "xcpc": [],
             "noi": [],
         }
